@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100d19">
-<title>BusinessFinder — Trouve ton idée</title>
+<title>Bizora — Trouve ton idée</title>
 <style>
 :root{--bg:#100d19;--panel:#1b1628;--panel2:#241c35;--purple:#a879ff;--purple2:#8050df;--text:#f7f3ff;--muted:#b9afc9;--line:#3a2d50;--green:#9ee6bf}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#211638 0,#100d19 55%);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
@@ -30,7 +30,7 @@ footer{text-align:center;padding:24px;color:#887e98;border-top:1px solid var(--l
 </head>
 <body>
 <header><div class="header-inner">
-<a class="brand" href="#" onclick="go('home');return false">✦ <span>Business</span>Finder</a>
+<a class="brand" href="#" onclick="go('home');return false">✦ <span>Biz</span>ora</a>
 <nav>
 <button class="navbtn active" data-page="home" onclick="go('home')">Accueil</button>
 <button class="navbtn" data-page="search" onclick="go('search')">Rechercher</button>
@@ -67,9 +67,9 @@ footer{text-align:center;padding:24px;color:#887e98;border-top:1px solid var(--l
 <div class="panel"><div class="section-head"><h2>♥ Mes favoris</h2><button class="secondary small" onclick="clearFavorites()">Tout retirer</button></div><p class="muted">Tes idées enregistrées sur cet appareil.</p><div class="grid" id="favoriteResults"></div></div>
 </section>
 <section id="detail" class="hidden"><div class="panel"><button class="secondary small" onclick="go(lastPage)">← Retour</button><div id="detailContent"></div></div></section>
-<section id="about" class="hidden"><div class="panel"><h2>À propos de BusinessFinder</h2><p>BusinessFinder aide à découvrir des idées de projets et à préparer les premières étapes.</p><p class="notice">Si tu es mineur, demande l'aide d'un parent ou d'un adulte de confiance avant toute vente, création de compte professionnel ou démarche payante. Ne partage jamais tes coordonnées personnelles publiquement.</p></div></section>
+<section id="about" class="hidden"><div class="panel"><h2>À propos de Bizora</h2><p>Bizora aide à découvrir des idées de projets et à préparer les premières étapes.</p><p class="notice">Si tu es mineur, demande l'aide d'un parent ou d'un adulte de confiance avant toute vente, création de compte professionnel ou démarche payante. Ne partage jamais tes coordonnées personnelles publiquement.</p></div></section>
 </main>
-<footer>© 2026 BusinessFinder · Un projet à construire, étape par étape.</footer>
+<footer>© 2026 Bizora · Un projet à construire, étape par étape.</footer>
 <script>
 const questions=[
 {title:"Quel budget as-tu pour commencer ?",hint:"Tu peux commencer petit. Choisis ce qui te correspond.",key:"budget",options:[["0","🌱 0 €"],["50","💡 Moins de 50 €"],["200","🚀 50 à 200 €"],["500","🏗️ Plus de 200 €"]]},
