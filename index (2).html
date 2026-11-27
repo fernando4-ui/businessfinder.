@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>BusinessFinder — Trouve ton idée de business</title>
+<meta name="description" content="Découvre des idées de business adaptées à ton budget, tes intérêts et ton temps disponible.">
+<style>
+:root{--bg:#090914;--panel:#121225;--panel2:#191932;--text:#f4f2ff;--muted:#aaa7c4;--purple:#9b7bff;--pink:#d16bff;--line:#302b50;--green:#73e0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292052 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(980px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-weight:850;font-size:1.15rem;letter-spacing:-.4px}.brand b{color:var(--purple)}.tag{font-size:.8rem;color:var(--muted);border:1px solid var(--line);padding:6px 11px;border-radius:99px}
+.hero{text-align:center;padding:56px 0 34px}.eyebrow{display:inline-block;color:#d7caff;background:#211b3c;border:1px solid #44356e;border-radius:99px;padding:6px 12px;font-size:.8rem;font-weight:700}.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;letter-spacing:-2px;margin:20px auto 15px;max-width:780px}.grad{background:linear-gradient(90deg,#b8a5ff,#e2a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;margin:0 auto;font-size:1.05rem}
+main{padding-bottom:70px}.panel{background:linear-gradient(145deg,rgba(24,23,48,.98),rgba(15,15,31,.98));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 70px #0005}.panel h2{margin:0 0 6px;font-size:1.35rem}.sub{color:var(--muted);margin:0 0 25px;font-size:.94rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field label{display:block;font-weight:700;margin-bottom:8px}.field small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.field select{width:100%;padding:13px 14px;border:1px solid #403a61;border-radius:12px;background:#0d0d1d;color:var(--text);font:inherit;outline:none}.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b7bff22}.btn{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(100deg,#8664f5,#b45fe7);color:white;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 25px #986bff30}.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid white;outline-offset:3px}.submit{width:100%;margin-top:22px}.note{font-size:.8rem;color:var(--muted);text-align:center;margin:13px 0 0}
+#results{display:none;margin-top:26px}.results-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 16px}.results-head h2{margin:0}.results-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.idea{background:#101022;border:1px solid var(--line);border-radius:17px;padding:19px;display:flex;flex-direction:column;min-height:100%}.number{font-size:.76rem;color:#c5b5ff;font-weight:800;letter-spacing:1px}.idea h3{margin:8px 0 7px;font-size:1.1rem}.idea p{margin:0;color:var(--muted);font-size:.9rem}.pills{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.pill{font-size:.73rem;border:1px solid #484064;color:#d6ccff;border-radius:99px;padding:4px 8px}.first{border-top:1px solid var(--line);padding-top:12px;margin-top:auto!important;color:#e8e3ff!important}.first strong{color:var(--green)}
+.fav-btn{margin-top:14px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #5b4b86;background:#211d3a;color:#e9e1ff;font:700 .88rem inherit;cursor:pointer}
+.fav-btn:hover{background:#302650}.fav-btn.saved{border-color:#6bceaa;color:#9be9c7;background:#142b28}
+.favorite-card{position:relative}.disclaimer{font-size:.82rem;color:var(--muted);margin:18px 2px 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.secondary{background:#201d38;border:1px solid #4a416c;color:#eee8ff;box-shadow:none}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:28px 0}.step{padding:18px;border:1px solid var(--line);border-radius:16px;background:#111123}.step .ico{font-size:1.35rem}.step h3{font-size:.98rem;margin:8px 0 4px}.step p{color:var(--muted);font-size:.86rem;margin:0}.footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer a{color:#c9b9ff}
+@media(max-width:720px){.fields,.cards,.steps{grid-template-columns:1fr}.hero{padding-top:35px}.hero h1{letter-spacing:-1.2px}.results-head{display:block}.tag{font-size:.7rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><div class="brand">✦ <b>Business</b>Finder</div><div class="tag">Simple · Gratuit · Sans inscription</div></header>
+<section class="hero">
+<span class="eyebrow">TON PROJET COMMENCE ICI</span>
+<h1>Trouve une idée de business <span class="grad">qui te correspond.</span></h1>
+<p>Réponds à 4 petites questions et découvre trois pistes concrètes pour commencer avec tes moyens.</p>
+</section>
+<main>
+<section class="panel" aria-labelledby="formtitle">
+<h2 id="formtitle">Construisons ton profil</h2>
+<p class="sub">Pas besoin d'avoir déjà de l'expérience. Choisis les réponses qui te ressemblent.</p>
+<form id="finder">
+<div class="fields">
+<div class="field"><label for="budget">1. Quel est ton budget ?</label><select id="budget"><option value="0">0 € — je commence gratuitement</option><option value="20">Moins de 20 €</option><option value="100">20 à 100 €</option><option value="250">Plus de 100 €</option></select><small>Tu peux commencer petit.</small></div>
+<div class="field"><label for="interest">2. Qu'est-ce qui t'intéresse ?</label><select id="interest"><option value="digital">Internet, sites et applications</option><option value="creation">Création, design et contenu</option><option value="gaming">Jeux vidéo et gaming</option><option value="help">Aider les gens et rendre service</option><option value="commerce">Vente et commerce</option></select></div>
+<div class="field"><label for="time">3. Combien de temps as-tu ?</label><select id="time"><option value="1">1 à 3 heures par semaine</option><option value="3">3 à 5 heures par semaine</option><option value="6">Plus de 5 heures par semaine</option></select></div>
+<div class="field"><label for="level">4. Ton expérience aujourd'hui ?</label><select id="level"><option value="beginner">Je débute complètement</option><option value="some">J'ai déjà essayé quelques projets</option><option value="good">Je suis plutôt à l'aise avec le numérique</option></select></div>
+</div>
+<button class="btn submit" type="submit">Trouver mes idées <span aria-hidden="true">→</span></button>
+<p class="note">Tes réponses restent dans ton navigateur : aucun compte n'est créé.</p>
+</form>
+</section>
+<section id="results" aria-live="polite">
+<div class="results-head"><div><h2>Voici tes 3 pistes</h2><p>Des idées pour tester, apprendre et progresser à ton rythme.</p></div></div>
+<div class="cards" id="cards"></div>
+<div class="favorites-area" id="favoritesArea" style="margin-top:24px">
+  <h2>♡ Mes idées favorites</h2>
+  <p class="sub">Tes favoris sont enregistrés uniquement dans ce navigateur.</p>
+  <div class="cards" id="favoriteCards"></div>
+  <p id="emptyFavorites" class="disclaimer">Tu n'as pas encore ajouté de favori. Clique sur « Ajouter aux favoris » sous une idée.</p>
+</div>
+<p class="disclaimer">Ces suggestions sont des pistes de départ, pas une promesse de revenus. Vérifie les règles applicables et demande l'accord d'un parent ou responsable légal avant toute dépense, vente ou création de compte professionnel si nécessaire.</p>
+<div class="actions"><button class="btn secondary" id="copy" type="button">Copier mes idées</button><button class="btn secondary" id="again" type="button">Modifier mes réponses</button></div>
+</section>
+<section class="steps" aria-label="Comment ça marche">
+<div class="step"><div class="ico">🎯</div><h3>1. Ton profil</h3><p>Choisis ton budget, tes centres d'intérêt et ton temps disponible.</p></div>
+<div class="step"><div class="ico">💡</div><h3>2. Tes idées</h3><p>Compare trois pistes adaptées à tes réponses.</p></div>
+<div class="step"><div class="ico">🚀</div><h3>3. Premier pas</h3><p>Commence par une petite action gratuite pour tester ton idée.</p></div>
+</section>
+</main>
+<footer class="footer"><span>© <span id="year"></span> BusinessFinder</span><span>Un outil d'idées pour passer de l'envie au premier essai.</span></footer>
+</div>
+<script>
+const ideas = [
+ {id:"site",name:"Créer un mini-site utile",desc:"Construis une page simple qui répond à un besoin précis : guide local, répertoire de ressources ou comparateur pratique.",tags:["Numérique","Débutant","0 €"],interests:["digital","creation"],first:"Demande à 3 personnes quel petit problème elles aimeraient résoudre avec un site."},
+ {id:"outil",name:"Imaginer un outil en ligne",desc:"Conçois un petit outil gratuit : calculateur, générateur de checklist ou organisateur. Commence par une version très simple.",tags:["Application","Logique","0 €"],interests:["digital","gaming"],first:"Dessine sur papier les 3 écrans principaux de ton outil."},
+ {id:"guides",name:"Créer des guides pratiques",desc:"Rédige des explications courtes et utiles sur un sujet que tu connais, puis demande des retours pour les améliorer.",tags:["Écriture","Contenu","0 €"],interests:["creation","gaming","help"],first:"Choisis un sujet précis et prépare un guide d'une seule page."},
+ {id:"design",name:"Créer des modèles numériques",desc:"Prépare des modèles simples (planning, fiches, visuels) et constitue un petit portfolio pour montrer ton travail.",tags:["Créativité","Portfolio","0 €"],interests:["creation","digital"],first:"Crée un premier modèle gratuit et demande à deux personnes ce qu'elles changeraient."},
+ {id:"community",name:"Lancer une communauté thématique",desc:"Rassemble des personnes autour d'un intérêt commun avec des conseils, ressources et échanges modérés.",tags:["Communauté","Régularité","0 €"],interests:["gaming","help"],first:"Définis le thème, les règles de respect et trois sujets de discussion utiles."},
+ {id:"service",name:"Proposer un petit service numérique",desc:"Entraîne-toi à réaliser une tâche simple, comme mettre en page un document ou organiser des informations, puis construis des exemples.",tags:["Service","Pratique","0 €"],interests:["help","creation","commerce"],first:"Réalise un exemple fictif pour montrer clairement ce que tu sais faire."},
+ {id:"directory",name:"Créer un annuaire spécialisé",desc:"Réunis au même endroit des ressources utiles autour d'un thème : clubs, associations, outils ou lieux publics.",tags:["Recherche","Site web","0 €"],interests:["digital","help","commerce"],first:"Choisis un thème et rassemble 10 ressources publiques fiables."},
+ {id:"gameguide",name:"Créer un guide gaming",desc:"Prépare des fiches de conseils, des glossaires ou des guides de prise en main pour un jeu que tu connais.",tags:["Gaming","Guide","0 €"],interests:["gaming","creation"],first:"Écris un guide débutant sur une seule difficulté fréquente."}
+];
+let lastIdeas=[];
+function chooseIdeas(){
+ const interest=document.getElementById("interest").value;
+ const budget=Number(document.getElementById("budget").value);
+ const time=Number(document.getElementById("time").value);
+ const level=document.getElementById("level").value;
+ let scored=ideas.map(x=>({...x,score:(x.interests.includes(interest)?5:0)+(budget===0&&x.tags.includes("0 €")?2:0)+(time>=3?1:0)+(level!=="beginner"&&x.tags.includes("Portfolio")?1:0)}));
+ scored.sort((a,b)=>b.score-a.score || a.name.localeCompare(b.name));
+ return scored.slice(0,3);
+}
+document.getElementById("finder").addEventListener("submit",e=>{
+ e.preventDefault();lastIdeas=chooseIdeas();
+ document.getElementById("cards").innerHTML=lastIdeas.map((x,i)=>`<article class="idea"><span class="number">IDÉE 0${i+1}</span><h3>${x.name}</h3><p>${x.desc}</p><div class="pills">${x.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div><p class="first"><strong>Premier pas :</strong><br>${x.first}</p><button class="fav-btn" type="button" data-fav="${x.id}">♡ Ajouter aux favoris</button></article>`).join("");
+ document.getElementById("cards").querySelectorAll("[data-fav]").forEach(btn=>btn.addEventListener("click",()=>toggleFavorite(btn.dataset.fav)));
+ refreshFavorites();
+ document.getElementById("results").style.display="block";
+ document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("again").addEventListener("click",()=>{document.getElementById("formtitle").scrollIntoView({behavior:"smooth"});});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const txt="Mes idées BusinessFinder :\n"+lastIdeas.map((x,i)=>`${i+1}. ${x.name}\n${x.desc}\nPremier pas : ${x.first}`).join("\n\n");
+ const btn=document.getElementById("copy");
+ try{await navigator.clipboard.writeText(txt);btn.textContent="Copié !";}catch(e){btn.textContent="Copie non disponible";} 
+});
+const FAVORITES_KEY="businessfinder-favorites-v1";
+function getFavorites(){try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]")}catch(e){return []}}
+function saveFavorites(items){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(items))}catch(e){}}
+function toggleFavorite(id){
+ const items=getFavorites();
+ const updated=items.includes(id)?items.filter(x=>x!==id):[...items,id];
+ saveFavorites(updated);refreshFavorites();
+}
+function refreshFavorites(){
+ const ids=getFavorites();
+ const saved=ideas.filter(x=>ids.includes(x.id));
+ const target=document.getElementById("favoriteCards");
+ const empty=document.getElementById("emptyFavorites");
+ if(!target||!empty)return;
+ target.innerHTML=saved.map(x=>`<article class="idea favorite-card"><span class="number">FAVORI</span><h3>${x.name}</h3><p>${x.desc}</p><p class="first"><strong>Premier pas :</strong><br>${x.first}</p><button class="fav-btn saved" type="button" data-remove="${x.id}">♥ Retirer des favoris</button></article>`).join("");
+ empty.style.display=saved.length?"none":"block";
+ target.querySelectorAll("[data-remove]").forEach(btn=>btn.addEventListener("click",()=>toggleFavorite(btn.dataset.remove)));
+ document.querySelectorAll("#cards [data-fav]").forEach(btn=>{
+  const active=ids.includes(btn.dataset.fav);
+  btn.classList.toggle("saved",active);
+  btn.textContent=active?"♥ Dans tes favoris":"♡ Ajouter aux favoris";
+ });
+}
+refreshFavorites();
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>
